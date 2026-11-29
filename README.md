@@ -48,8 +48,8 @@ The conversion cannot undo HDR or other phone processing; it is not a camera cal
 
 ## Output
 
-The original photos are included in the repository under `Photos/` (`EMPTYPHOTO.heic` is
-an empty-cell reference shot not used by the script). Each dye has its own selections and results:
+The original photos are included in the repository under `Photos/` (`EMPTYPHOTO.heic` is a dark
+background shot with no cuvette in the holder; the script does not use it). Each dye has its own selections and results:
 
 | `DYE` setting | Original photos | Channel | Results |
 |---|---|---|---|
