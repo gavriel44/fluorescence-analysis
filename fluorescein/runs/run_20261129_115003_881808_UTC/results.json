@@ -1,0 +1,163 @@
+{
+  "settings": {
+    "folder": "/Users/gavrielfrant/Documents/university/lab/fluorescence-43/Photos/photo-FL",
+    "output": "/Users/gavrielfrant/Documents/university/lab/fluorescence-43/analysis/fluorescein/runs/run_20261129_115003_881808_UTC",
+    "regions": "/Users/gavrielfrant/Documents/university/lab/fluorescence-43/analysis/fluorescein/selections/beam_regions.json",
+    "dye": "fluorescein",
+    "concentrations_mM": {
+      "FL1": 0.1,
+      "FL2": 0.05,
+      "FL3": 0.025,
+      "FL4": 0.01,
+      "FL5": 0.005,
+      "FL6": 0.0025,
+      "FL7": 0.001,
+      "FL8": 0.0008,
+      "FL9": 0.0005,
+      "FL10": 0.0001
+    }
+  },
+  "analysis_settings": {
+    "length_cm": 7.7,
+    "length_uncertainty_cm": 0.040824829046386304,
+    "margin_cm": 0.8,
+    "bins": 80,
+    "channel": "green",
+    "response": "srgb",
+    "direction": "left",
+    "subtract_background": false,
+    "clipping_source": "beam"
+  },
+  "results": [
+    {
+      "file": "FL1.jpeg",
+      "concentration_mM": 0.1,
+      "concentration_M": 0.0001,
+      "A": 3.2606321879104567,
+      "mu_cm_inverse": 1.006696293955555,
+      "B": 0.03161005496803163,
+      "mu_regression_se": 0.017623272807607615,
+      "mu_scale_uncertainty": 0.005337429104203401,
+      "r_squared": 0.9967021132870753,
+      "fit_bins": 59,
+      "notes": "Exploratory JPEG estimate; regression error excludes camera/ROI systematics; No background subtraction; free offset; clipping source: beam; Clipped/near-clipped bins excluded"
+    },
+    {
+      "file": "FL2.jpeg",
+      "concentration_mM": 0.05,
+      "concentration_M": 5e-05,
+      "A": 2.7534928525619,
+      "mu_cm_inverse": 0.7144731865093275,
+      "B": 0.0011868100130810477,
+      "mu_regression_se": 0.023268973442147164,
+      "mu_scale_uncertainty": 0.0037880838568143077,
+      "r_squared": 0.9919497202747316,
+      "fit_bins": 57,
+      "notes": "Exploratory JPEG estimate; regression error excludes camera/ROI systematics; No background subtraction; free offset; clipping source: beam; Clipped/near-clipped bins excluded"
+    },
+    {
+      "file": "FL3.jpeg",
+      "concentration_mM": 0.025,
+      "concentration_M": 2.5e-05,
+      "A": 1.9820353494847667,
+      "mu_cm_inverse": 0.20870451217760963,
+      "B": -0.478597522080326,
+      "mu_regression_se": 0.02081919309537521,
+      "mu_scale_uncertainty": 0.0011065358481636832,
+      "r_squared": 0.9896520178466147,
+      "fit_bins": 56,
+      "notes": "Exploratory JPEG estimate; regression error excludes camera/ROI systematics; No background subtraction; free offset; clipping source: beam; Clipped/near-clipped bins excluded"
+    },
+    {
+      "file": "FL4.jpeg",
+      "concentration_mM": 0.01,
+      "concentration_M": 1e-05,
+      "A": 723.6968757566949,
+      "mu_cm_inverse": 0.00015667016587467945,
+      "B": -722.5595060638208,
+      "mu_regression_se": 0.017180058771622615,
+      "mu_scale_uncertainty": 8.306536024029576e-07,
+      "r_squared": 0.9956175236644879,
+      "fit_bins": 47,
+      "notes": "Exploratory JPEG estimate; regression error excludes camera/ROI systematics; No background subtraction; free offset; clipping source: beam; Clipped/near-clipped bins excluded; Attenuation poorly constrained; inspect residuals and parameter covariance"
+    },
+    {
+      "file": "FL5.jpeg",
+      "concentration_mM": 0.005,
+      "concentration_M": 5e-06,
+      "A": 346.83945629921266,
+      "mu_cm_inverse": 0.00020623881147122732,
+      "B": -345.8064482962216,
+      "mu_regression_se": 0.03145720538419837,
+      "mu_scale_uncertainty": 1.0934628858497078e-06,
+      "r_squared": 0.9920595000643293,
+      "fit_bins": 39,
+      "notes": "Exploratory JPEG estimate; regression error excludes camera/ROI systematics; No background subtraction; free offset; clipping source: beam; Clipped/near-clipped bins excluded; Attenuation poorly constrained; inspect residuals and parameter covariance"
+    },
+    {
+      "file": "FL6.jpeg",
+      "concentration_mM": 0.0025,
+      "concentration_M": 2.5e-06,
+      "A": 112.76705336121796,
+      "mu_cm_inverse": 0.00044221145271618916,
+      "B": -111.80097378064784,
+      "mu_regression_se": 0.03624948654564905,
+      "mu_scale_uncertainty": 2.3445723324016317e-06,
+      "r_squared": 0.9936028237138029,
+      "fit_bins": 33,
+      "notes": "Exploratory JPEG estimate; regression error excludes camera/ROI systematics; No background subtraction; free offset; clipping source: beam; Clipped/near-clipped bins excluded; Attenuation poorly constrained; inspect residuals and parameter covariance"
+    },
+    {
+      "file": "FL7.jpeg",
+      "concentration_mM": 0.001,
+      "concentration_M": 1e-06,
+      "A": 138.67294286703242,
+      "mu_cm_inverse": 0.00018331665253919438,
+      "B": -137.8705073999231,
+      "mu_regression_se": 0.10324749179807591,
+      "mu_scale_uncertainty": 9.71931298866027e-07,
+      "r_squared": 0.898714240788378,
+      "fit_bins": 37,
+      "notes": "Exploratory JPEG estimate; regression error excludes camera/ROI systematics; No background subtraction; free offset; clipping source: beam; Clipped/near-clipped bins excluded; Attenuation poorly constrained; inspect residuals and parameter covariance"
+    },
+    {
+      "file": "FL8.jpeg",
+      "concentration_mM": 0.0008,
+      "concentration_M": 8.000000000000001e-07,
+      "A": 233.14681933661586,
+      "mu_cm_inverse": 5.6225559393794596e-05,
+      "B": -232.4524684767105,
+      "mu_regression_se": 0.15930346837589718,
+      "mu_scale_uncertainty": 2.9810374679079275e-07,
+      "r_squared": 0.45576695391110655,
+      "fit_bins": 56,
+      "notes": "Exploratory JPEG estimate; regression error excludes camera/ROI systematics; No background subtraction; free offset; clipping source: beam; Clipped/near-clipped bins excluded; Attenuation poorly constrained; inspect residuals and parameter covariance"
+    },
+    {
+      "file": "FL9.jpeg",
+      "concentration_mM": 0.0005,
+      "concentration_M": 5e-07,
+      "A": 157.04675955150466,
+      "mu_cm_inverse": 5.3206050259013855e-05,
+      "B": -156.491127362473,
+      "mu_regression_se": 0.14986981616415185,
+      "mu_scale_uncertainty": 2.8209453325424397e-07,
+      "r_squared": 0.2974194711483622,
+      "fit_bins": 64,
+      "notes": "Exploratory JPEG estimate; regression error excludes camera/ROI systematics; No background subtraction; free offset; clipping source: beam; Attenuation poorly constrained; inspect residuals and parameter covariance"
+    },
+    {
+      "file": "FL10.jpeg",
+      "concentration_mM": 0.0001,
+      "concentration_M": 1.0000000000000001e-07,
+      "A": 35.52753958211398,
+      "mu_cm_inverse": 7.7768180504525e-05,
+      "B": -35.33343353736179,
+      "mu_regression_se": 0.8731190976956076,
+      "mu_scale_uncertainty": 4.123211265384085e-07,
+      "r_squared": 0.029356732376048078,
+      "fit_bins": 64,
+      "notes": "Exploratory JPEG estimate; regression error excludes camera/ROI systematics; No background subtraction; free offset; clipping source: beam; Attenuation poorly constrained; inspect residuals and parameter covariance"
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "settings": {
+    "folder": "/Users/gavrielfrant/Documents/university/lab/fluorescence-43/Photos/photo-R6G",
+    "output": "/Users/gavrielfrant/Documents/university/lab/fluorescence-43/analysis/rhodamine_6g/runs/run_20261129_120732_462542_UTC",
+    "regions": "/Users/gavrielfrant/Documents/university/lab/fluorescence-43/analysis/rhodamine_6g/selections/beam_regions.json",
+    "dye": "rhodamine_6g",
+    "concentrations_mM": {
+      "R6G1": 0.1,
+      "R6G2": 0.05,
+      "R6G3": 0.025,
+      "R6G4": 0.01,
+      "R6G5": 0.005,
+      "R6G6": 0.0025,
+      "R6G7": 0.001,
+      "R6G8": 0.0008,
+      "R6G9": 0.0005,
+      "R6G10": 0.0001
+    }
+  },
+  "analysis_settings": {
+    "length_cm": 7.7,
+    "length_uncertainty_cm": 0.040824829046386304,
+    "margin_cm": 0.8,
+    "bins": 80,
+    "channel": "green",
+    "response": "srgb",
+    "direction": "left",
+    "subtract_background": false,
+    "clipping_source": "beam"
+  },
+  "results": [
+    {
+      "file": "R6G1.heic",
+      "concentration_mM": 0.1,
+      "concentration_M": 0.0001,
+      "A": 0.8782512645789247,
+      "mu_cm_inverse": 0.23031105953226522,
+      "B": -0.18107023779759934,
+      "mu_regression_se": 0.005799741309607099,
+      "mu_scale_uncertainty": 0.0012210921601164709,
+      "r_squared": 0.9988245313388462,
+      "fit_bins": 64,
+      "notes": "Exploratory JPEG estimate; regression error excludes camera/ROI systematics; No background subtraction; free offset; clipping source: beam"
+    },
+    {
+      "file": "R6G2.heic",
+      "concentration_mM": 0.05,
+      "concentration_M": 5e-05,
+      "A": 3.698903090020989,
+      "mu_cm_inverse": 0.028568561036689463,
+      "B": -2.7860519896487426,
+      "mu_regression_se": 0.0024630334455720965,
+      "mu_scale_uncertainty": 0.00015146839226287014,
+      "r_squared": 0.9997885827722318,
+      "fit_bins": 62,
+      "notes": "Exploratory JPEG estimate; regression error excludes camera/ROI systematics; No background subtraction; free offset; clipping source: beam; Clipped/near-clipped bins excluded"
+    },
+    {
+      "file": "R6G3.heic",
+      "concentration_mM": 0.025,
+      "concentration_M": 2.5e-05,
+      "A": 486.677549939519,
+      "mu_cm_inverse": 0.00013230617670359894,
+      "B": -485.773674503536,
+      "mu_regression_se": 0.009576652362372267,
+      "mu_scale_uncertainty": 7.014775384032993e-07,
+      "r_squared": 0.9974533589918667,
+      "fit_bins": 57,
+      "notes": "Exploratory JPEG estimate; regression error excludes camera/ROI systematics; No background subtraction; free offset; clipping source: beam; Clipped/near-clipped bins excluded; Attenuation poorly constrained; inspect residuals and parameter covariance"
+    },
+    {
+      "file": "R6G4.heic",
+      "concentration_mM": 0.01,
+      "concentration_M": 1e-05,
+      "A": 323.74434366312283,
+      "mu_cm_inverse": 0.00014679016144287314,
+      "B": -322.7663788653613,
+      "mu_regression_se": 0.03088954629550411,
+      "mu_scale_uncertainty": 7.782705515060703e-07,
+      "r_squared": 0.9868554971371141,
+      "fit_bins": 47,
+      "notes": "Exploratory JPEG estimate; regression error excludes camera/ROI systematics; No background subtraction; free offset; clipping source: beam; Clipped/near-clipped bins excluded; Attenuation poorly constrained; inspect residuals and parameter covariance"
+    },
+    {
+      "file": "R6G5.heic",
+      "concentration_mM": 0.005,
+      "concentration_M": 5e-06,
+      "A": 322.1898629022288,
+      "mu_cm_inverse": 0.00011071136205608863,
+      "B": -321.25060681695254,
+      "mu_regression_se": 0.0413283657862808,
+      "mu_scale_uncertainty": 5.869834323938179e-07,
+      "r_squared": 0.9602157025431818,
+      "fit_bins": 50,
+      "notes": "Exploratory JPEG estimate; regression error excludes camera/ROI systematics; No background subtraction; free offset; clipping source: beam; Clipped/near-clipped bins excluded; Attenuation poorly constrained; inspect residuals and parameter covariance"
+    },
+    {
+      "file": "R6G6.heic",
+      "concentration_mM": 0.0025,
+      "concentration_M": 2.5e-06,
+      "A": 209.42815368006728,
+      "mu_cm_inverse": 5.50982213902725e-05,
+      "B": -208.75095228847022,
+      "mu_regression_se": 0.11560753346837294,
+      "mu_scale_uncertainty": 2.921266842880286e-07,
+      "r_squared": 0.5370154664185627,
+      "fit_bins": 64,
+      "notes": "Exploratory JPEG estimate; regression error excludes camera/ROI systematics; No background subtraction; free offset; clipping source: beam; Attenuation poorly constrained; inspect residuals and parameter covariance"
+    },
+    {
+      "file": "R6G7.heic",
+      "concentration_mM": 0.001,
+      "concentration_M": 1e-06,
+      "A": 60.148407118517774,
+      "mu_cm_inverse": 6.0807487194942716e-05,
+      "B": -59.61646074505692,
+      "mu_regression_se": 0.37420394718651606,
+      "mu_scale_uncertainty": 3.223967882433585e-07,
+      "r_squared": 0.11744354099038468,
+      "fit_bins": 64,
+      "notes": "Exploratory JPEG estimate; regression error excludes camera/ROI systematics; No background subtraction; free offset; clipping source: beam; Attenuation poorly constrained; inspect residuals and parameter covariance"
+    },
+    {
+      "file": "R6G8.heic",
+      "concentration_mM": 0.0008,
+      "concentration_M": 8.000000000000001e-07,
+      "A": 38.379470938833414,
+      "mu_cm_inverse": 7.660802861047034e-05,
+      "B": -37.931394612415616,
+      "mu_regression_se": 0.46708131925474483,
+      "mu_scale_uncertainty": 4.061700872211847e-07,
+      "r_squared": 0.07286466385998258,
+      "fit_bins": 64,
+      "notes": "Exploratory JPEG estimate; regression error excludes camera/ROI systematics; No background subtraction; free offset; clipping source: beam; Attenuation poorly constrained; inspect residuals and parameter covariance"
+    },
+    {
+      "file": "R6G9.heic",
+      "concentration_mM": 0.0005,
+      "concentration_M": 5e-07,
+      "A": 31.930616022801058,
+      "mu_cm_inverse": 6.106365107498591e-05,
+      "B": -31.603118552825894,
+      "mu_regression_se": 0.5536280208076212,
+      "mu_scale_uncertainty": 3.2375495014084197e-07,
+      "r_squared": 0.05420580108407369,
+      "fit_bins": 64,
+      "notes": "Exploratory JPEG estimate; regression error excludes camera/ROI systematics; No background subtraction; free offset; clipping source: beam; Attenuation poorly constrained; inspect residuals and parameter covariance"
+    },
+    {
+      "file": "R6G10.heic",
+      "concentration_mM": 0.0001,
+      "concentration_M": 1.0000000000000001e-07,
+      "A": 6.472299163585297,
+      "mu_cm_inverse": 0.00010213251177426562,
+      "B": -6.400489294766946,
+      "mu_regression_se": 1.6064890914489676,
+      "mu_scale_uncertainty": 5.414990043197961e-07,
+      "r_squared": 0.01055046694420747,
+      "fit_bins": 64,
+      "notes": "Exploratory JPEG estimate; regression error excludes camera/ROI systematics; No background subtraction; free offset; clipping source: beam; Attenuation poorly constrained; inspect residuals and parameter covariance"
+    }
+  ]
+}

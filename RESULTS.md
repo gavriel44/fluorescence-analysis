@@ -4,14 +4,18 @@ Analysis of beam attenuation from phone photos of fluorescein, Rhodamine 6G and 
 (10 concentrations each, 0.1 → 0.0001 mM). Each photo's beam profile is fitted to
 `F(x) = A·exp(−μx) + B`; see [README.md](README.md) for the method.
 
-Numbers below come from these local runs (results folders are not tracked in git; rerun
-`src/fluorescence_analysis.py` to regenerate them):
+Numbers below come from these runs (all run folders are committed under `<dye>/runs/`):
 
 | Dye | Run | Channel | Notes |
 |---|---|---|---|
 | Fluorescein | `fluorescein/runs/run_20261129_115003_881808_UTC` | green | 0.8 cm end margin |
 | Rhodamine 6G | `rhodamine_6g/runs/run_20261129_120732_462542_UTC` | green | R6G2–R6G5 rectangles tightened to the beam core |
 | Rhodamine B | `rhodamine_b/runs/run_20261129_122407_011597_UTC` | green | red channel abandoned (see Problem 2) |
+
+Earlier runs kept for comparison: `fluorescein/runs/run_20261129_114157_135464_UTC` (0.5 cm
+margin, rectangles spanning the whole cell), `rhodamine_6g/runs/run_20261129_120107_141206_UTC`
+(before R6G2–R6G5 were tightened) and `rhodamine_b/runs/run_20261129_120134_406321_UTC`
+(red channel).
 
 ## 1. Results
 
