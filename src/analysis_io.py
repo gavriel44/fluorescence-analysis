@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageOps
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]  # repo root (analysis/), which holds Photos/
 ANALYSIS_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = ANALYSIS_DIR / 'fluorescein'
 DEFAULT_PHOTO_DIR = ROOT / 'Photos' / 'photo-FL'
