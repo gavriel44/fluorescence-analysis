@@ -1,4 +1,100 @@
-# Fluorescence photo analysis
+# Molecular Fluorescence and the Beer–Lambert Law: Concentration Dependence and Spectral Shifts
+
+## Abstract
+
+We prepared a ten-step dilution series (0.1 → 0.0001 mM) of three fluorescent dyes: fluorescein,
+Rhodamine 6G and Rhodamine B. A light beam was passed horizontally through each sample in a 7.7 cm
+cuvette, and the glowing beam was photographed with a phone. This repository contains those photos,
+the saved beam rectangles for every photo, and the Python code that turns each photo into a
+brightness-versus-distance profile. The code fits that profile to `F(x) = A·exp(−μx) + B` to
+estimate the attenuation coefficient μ (cm⁻¹). It produces a fit figure and profile table for each
+photo, a summary table, and a plot of μ versus concentration for each dye. The interpretation and
+known problems are in [RESULTS.md](RESULTS.md).
+
+## File descriptions
+
+Paths are relative to the repository root. To reproduce every figure, run
+`src/fluorescence_analysis.py` once per dye (see [Running](#running)).
+
+### `src/fluorescence_analysis.py`: main script, the only entry point
+- **Description:** Chooses the dye with `DYE` at the top of the file and holds each dye's settings
+  (7.7 cm length, 0.8 cm margins, 80 bins, colour channel) and concentration map. For every photo it
+  extracts the beam profile, fits the exponential, and saves plots and tables. It then draws the
+  region overview. It takes no command-line arguments.
+- **Inputs:** The photos in `Photos/photo-FL/`, `Photos/photo-R6G/` or `Photos/photo-RB/`, and
+  `<dye>/selections/beam_regions.json`.
+- **Outputs:** A new folder, `<dye>/runs/run_<UTC timestamp>/`, holding the per-photo and summary
+  files listed under [Output](#output).
+
+### `src/analysis_core.py`: numerical analysis
+- **Description:** Holds the settings and region definitions and the fluorescein concentration
+  series. It converts pixel values to linear intensity (inverse sRGB), averages the beam
+  rectangle vertically, converts pixels to cm using the calibration span, bins the profile, and
+  fits `A·exp(−μx) + B`, flagging fits that are poorly constrained. It reads and writes no files.
+- **Inputs:** An image array, a beam region and the analysis settings, passed in by the main
+  script.
+- **Outputs:** The binned profile, fit prediction, residuals and metrics (A, μ, B, regression
+  error, scale uncertainty, R², notes) as Python objects.
+
+### `src/analysis_io.py`: file input and output
+- **Description:** Finds and sorts photos, loads images (JPEG/PNG directly; HEIC through macOS
+  `sips`, corrected for orientation), reads and writes JSON, maps photo names to concentrations,
+  and writes CSV files. It also defines the repository root.
+- **Inputs:** Photo files and JSON selection files.
+- **Outputs:** `results.json`, `regions.json`, `summary.csv` and `<photo>_profile.csv` in the run
+  folder.
+
+### `src/analysis_plots.py`: plotting
+- **Description:** Draws each photo's figure: the photo with its beam rectangle, the profile with
+  the fitted curve, and the residuals. It also draws the μ-versus-concentration plot. It contains
+  an interactive helper, `select_region`, for clicking out a rectangle; the main script does not
+  call it.
+- **Inputs:** Images, regions and fit results from the main script.
+- **Outputs:** `<photo>_fit.png` and `concentration.png` in the run folder.
+
+### `src/review_beam.py`: region overview
+- **Description:** After a run, draws every photo of that dye with its beam rectangle on one page,
+  to check the rectangles visually. It does no fitting. The main script calls it.
+- **Inputs:** `results.json` and `regions.json` from the run folder, plus the original photos.
+- **Outputs:** `regions_overview.png` in the run folder.
+
+### `src/tests/test_analysis.py`: unit tests
+- **Description:** Tests linearization, calibration, binning, fitting on synthetic data, clipping
+  handling, input validation and the output files.
+- **Inputs:** Synthetic images generated inside the tests, and the fluorescein selections.
+- **Outputs:** A pass/fail report. Run it with `python3 -m unittest discover -s src/tests -v`.
+
+### `<dye>/selections/beam_regions.json` (one each for `fluorescein`, `rhodamine_6g`, `rhodamine_b`)
+- **Description:** Gives each photo's calibration edges (the outer cuvette edges, taken as 7.7 cm)
+  and its beam rectangle, in pixels of the original photo.
+- **Inputs:** None. It was made from the photos and checked visually.
+- **Outputs:** Read by the main script.
+
+### `<dye>/selections/README.md`
+- **Description:** The same rectangles as a readable table, with notes on how they were chosen.
+- **Inputs / Outputs:** None. Documentation only.
+
+### `Photos/`
+- **Description:** The original photos. `photo-FL/` holds FL1–FL10 (JPEG). `photo-R6G/` and
+  `photo-RB/` hold R6G1–R6G10 and RB1–RB10 (HEIC). Photo number *n* is the *n*-th concentration of
+  the dilution series. `EMPTYPHOTO.heic` is a dark background shot with no cuvette; it is not used.
+- **Inputs / Outputs:** Raw data. The code reads these photos and never modifies them.
+
+### `<dye>/runs/run_<timestamp>/`: saved analysis runs
+- **Description:** The output of past runs of the main script, kept for reference. RESULTS.md
+  names the run behind each number.
+- **Inputs:** Produced by `src/fluorescence_analysis.py`.
+- **Outputs:** The figures and tables listed under [Output](#output).
+
+### `RESULTS.md`
+- **Description:** The results for all three dyes, problems with the measurement and their likely
+  causes, and suggested improvements.
+- **Inputs / Outputs:** None. Documentation only.
+
+### `.gitignore`
+- **Description:** Excludes Python caches and macOS `.DS_Store` files from git.
+
+# Analysis details
 
 The main file is `analysis/src/fluorescence_analysis.py`. Settings are at the top;
 there are no command-line options. Choose the dye using `DYE` at the top of that file.
