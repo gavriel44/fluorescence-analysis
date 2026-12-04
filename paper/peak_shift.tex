@@ -1,0 +1,113 @@
+% =====================================================================
+%  Emission peak shift: Results and Conclusions (Test 1)
+%  Two blocks to paste into the REVTeX 4.2 main .tex file:
+%    (1) RESULTS block    -> replaces "RESULTS PLACEHOLDER (spectral shift ...)"
+%    (2) CONCLUSIONS block -> replaces "CONCLUSIONS PLACEHOLDER (spectral shift ...)"
+%  Figure: peak_shift_fixed_path.pdf (double column), produced by
+%  peak_shift_test1.py in report/fluorescence_part1_repro and copied here.
+%  Citation keys: Kubista1994, Sjoback1995 and Lakowicz2006 are in
+%  references.bib here. Du1998, Dixon2005 (PhotochemCAD, refs [11,12] in the
+%  draft) and Selwyn1972 (ref [13]) must use the keys of your main .bib.
+%  eq:F_lambda must be the label of the detected-spectrum equation (Eq. 7).
+% =====================================================================
+
+
+% ---------------------------------------------------------------------
+% (1) RESULTS
+% ---------------------------------------------------------------------
+\subsection{Emission peak shift}
+\label{sec:res_shift}
+
+We located the emission maximum of each dye at 10, 25, 50 and 100~$\mu$M by
+fitting a Gaussian to the background-corrected spectrum within $\pm5$~nm of
+its maximum. The shift $\Delta\lambda$ is measured relative to 10~$\mu$M
+(Table~\ref{tab:peaks}).
+
+To test whether reabsorption alone can produce the shift, we used
+Eq.~(\ref{eq:F_lambda}). Its only factor that depends on both $\lambda$ and
+$c$ is $10^{-\varepsilon(\lambda) c d}$, so the spectrum at concentration $c$
+can be predicted from the measured 10~$\mu$M spectrum:
+\begin{equation}
+  F(\lambda,c) = K(c)\, F(\lambda,c_0)\,
+  10^{-\varepsilon(\lambda)\,(c-c_0)\,d},
+  \qquad c_0 = 10~\mu\mathrm{M},
+  \label{eq:shift_model}
+\end{equation}
+where $K(c)$ does not depend on $\lambda$ and so does not move the maximum.
+We used the literature $\varepsilon(\lambda)$ of fluorescein in basic ethanol
+and of the rhodamines in ethanol~\cite{Du1998,Dixon2005}. The exit path $d$
+was not fitted. It was set to three values from the 12~mm cuvette geometry:
+3~mm (the edge of a beam about 6~mm wide, nearest the collection fibre),
+6~mm (beam centre) and 12~mm (full cuvette width). The predicted spectra were
+analysed with the same Gaussian fit as the measurements.
+
+All three maxima moved to longer wavelengths with concentration
+(Table~\ref{tab:peaks}, Fig.~\ref{fig:shift_model}). For rhodamine~6G, the
+$d=3$~mm prediction agreed with the measurement within 0.4~nm at all three
+concentrations. For fluorescein, the prediction exceeded the measurement at
+every $d$; even at $d=1$~mm it gave 9.3~nm against a measured 7.8~nm at
+100~$\mu$M. For rhodamine~B, the prediction was below the measurement at
+every $d$, reaching at most 6.1~nm against a measured 12.5~nm.
+
+\begin{table}
+\caption{\label{tab:peaks}
+Emission maxima and shifts from 10~$\mu$M. Predicted shifts use the
+literature $\varepsilon(\lambda)$ and the exit path $d$.}
+\begin{ruledtabular}
+\begin{tabular}{lccc}
+ & Fluorescein & Rh 6G & Rh B \\
+\hline
+$\lambda_{\mathrm{max}}$, 10~$\mu$M (nm)  & 515.58 & 555.51 & 580.27 \\
+$\lambda_{\mathrm{max}}$, 25~$\mu$M (nm)  & 517.85 & 558.80 & 586.28 \\
+$\lambda_{\mathrm{max}}$, 50~$\mu$M (nm)  & 520.56 & 562.05 & 588.79 \\
+$\lambda_{\mathrm{max}}$, 100~$\mu$M (nm) & 523.34 & 565.00 & 592.80 \\
+$\Delta\lambda$ measured (nm)             & 7.8  & 9.5  & 12.5 \\
+$\Delta\lambda$, $d=3$~mm (nm)            & 14.7 & 9.7  & 5.2 \\
+$\Delta\lambda$, $d=6$~mm (nm)            & 18.1 & 12.4 & 5.4 \\
+$\Delta\lambda$, $d=12$~mm (nm)           & 21.4 & 15.7 & 6.1 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\begin{figure*}
+  \includegraphics[width=\textwidth]{peak_shift_fixed_path.pdf}
+  \caption{\label{fig:shift_model}
+  Top: normalized spectra at 10~$\mu$M (grey), 100~$\mu$M measured (black)
+  and 100~$\mu$M predicted for $d=6$~mm (dashed); grey area, literature
+  absorption. Bottom: measured peak shift (points) and predictions for
+  $d=3$, 6 and 12~mm (lines).}
+\end{figure*}
+
+
+% ---------------------------------------------------------------------
+% (2) CONCLUSIONS
+% ---------------------------------------------------------------------
+\subsection{Emission peak shift}
+\label{sec:con_shift}
+
+All three dyes showed a red shift of the emission maximum with
+concentration: 7.8, 9.5 and 12.5~nm between 10 and 100~$\mu$M.
+
+Reabsorption of the emitted light (the secondary inner-filter
+effect~\cite{Kubista1994,Lakowicz2006}) predicts a shift in this direction.
+Because all dyes were measured in the same setup, $d$ should be the same for
+all of them, yet no single $d$ fits all three dyes.
+
+For rhodamine~6G, whose literature spectrum matches our solvent, reabsorption
+explains the shift with $d=3$~mm. A path from the near edge of the beam,
+rather than its centre, is expected, because light emitted closer to the
+detector loses less and dominates the signal.
+
+For fluorescein, the literature spectrum overestimates the shift. The
+literature refers to the dianion in basic ethanol. Our transmission
+measurement showed that our solutions absorb further to the blue, consistent
+with neutral and monoanionic forms~\cite{Sjoback1995}. That reduces the
+overlap with the emission and therefore the shift. A quantitative test needs
+our own absorption spectrum between 490 and 540~nm.
+
+For rhodamine~B, reabsorption cannot explain the shift. Its 100~$\mu$M
+maximum lies where the dye no longer absorbs, and reabsorption only removes
+light, so it cannot move the maximum there. Together with the extra signal
+loss found in the integrated intensity, this points to an additional
+concentration-dependent effect, such as dimer formation~\cite{Selwyn1972}.
+These measurements do not identify the mechanism.

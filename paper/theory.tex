@@ -1,0 +1,296 @@
+% =====================================================================
+%  Section: Theory  (guide section 3.5)
+%  Paste into the REVTeX 4.2 main .tex file after the Introduction.
+%  Citation keys refer to references.bib in this folder.
+%  Fig.~\ref{fig:jablonski} must be drawn by us (guide, Rule 2).
+% =====================================================================
+
+\section{Theory}
+\label{sec:theory}
+
+\subsection{Absorption and the fate of an excited molecule}
+\label{sec:jablonski}
+
+A dye molecule absorbs a photon when the photon energy $h\nu$ matches the
+energy difference between its electronic ground state $S_0$ and an excited
+singlet state, usually $S_1$. Because the electronic transition is much faster
+than nuclear motion, the nuclei do not move during absorption. The molecule
+therefore lands in whichever vibrational levels of $S_1$ overlap best with
+the ground-state vibrational wavefunction. This is the Franck--Condon
+principle~\cite{Condon1928}, and it is why molecular absorption and emission
+bands are tens of nanometres wide rather than sharp lines. The probability
+of the transition is set by the Einstein coefficients for absorption and
+stimulated and spontaneous emission. These coefficients also fix the
+absorption cross section $\sigma(\lambda)$ used below~\cite{Hilborn1982}.
+
+The processes that follow absorption are summarized in the Jablonski diagram
+of Fig.~\ref{fig:jablonski}~\cite{Lakowicz2006,Valeur2012}. Within about
+$10^{-12}$~s the molecule loses its excess vibrational energy to the solvent
+(vibrational relaxation) and drops to the lowest vibrational level of $S_1$.
+Emission therefore almost always starts from this level, whatever the
+excitation wavelength (Kasha's rule~\cite{Kasha1950}). From there, three
+competing paths return the molecule to $S_0$ or move it elsewhere:
+(i) radiative decay to $S_0$, i.e.\ fluorescence, with rate constant $k_r$;
+(ii) nonradiative internal conversion to $S_0$, with rate $k_{ic}$; and
+(iii) intersystem crossing to the triplet state $T_1$, with rate $k_{isc}$.
+The fluorescence quantum yield $\Phi$, the fraction of absorbed photons that
+are re-emitted as fluorescence, and the fluorescence lifetime $\tau_f$ are
+\begin{equation}
+  \Phi = \frac{k_r}{k_r + k_{nr}}, \qquad
+  \tau_f = \frac{1}{k_r + k_{nr}},
+  \label{eq:quantum_yield}
+\end{equation}
+where $k_{nr}=k_{ic}+k_{isc}$ collects all nonradiative paths. For the dyes
+used here $\tau_f$ is a few nanoseconds~\cite{Lakowicz2006}, so fluorescence
+stops essentially as soon as the excitation is switched off.
+
+Since vibrational relaxation removes energy both after absorption (in $S_1$)
+and after emission (in $S_0$), the emitted photon has less energy than the
+absorbed one. The emission spectrum is therefore shifted to longer wavelength
+than the absorption spectrum. This is the Stokes shift~\cite{Stokes1852},
+\begin{equation}
+  \Delta\tilde{\nu} = \frac{1}{\lambda_{\mathrm{abs}}}
+                    - \frac{1}{\lambda_{\mathrm{em}}},
+  \label{eq:stokes}
+\end{equation}
+where $\lambda_{\mathrm{abs}}$ and $\lambda_{\mathrm{em}}$ are the absorption
+and emission maxima. The Stokes shift is a property of the molecule and its
+solvent. It does not depend on concentration. The concentration-dependent
+peak shift discussed in Sec.~\ref{sec:fluor_conc} has a different origin.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{jablonski.pdf}
+  \caption{Jablonski diagram of the processes discussed in the text.
+  Thick horizontal lines are the electronic states $S_0$, $S_1$ (singlets)
+  and $T_1$ (triplet); thin lines above each are vibrational levels.
+  Straight arrows are radiative transitions: absorption of the 455~nm
+  excitation ($S_0\!\to\!S_1$, blue), fluorescence ($S_1\!\to\!S_0$, green)
+  and the spin-forbidden, slow phosphorescence ($T_1\!\to\!S_0$, red dashed).
+  Wavy arrows are nonradiative: vibrational relaxation, internal conversion
+  and intersystem crossing. Because vibrational relaxation removes energy
+  before and after emission, the fluorescence arrow is shorter than the
+  absorption arrow; this is the Stokes shift, Eq.~(\ref{eq:stokes}).
+  Energies are schematic.}
+  \label{fig:jablonski}
+\end{figure}
+
+\subsection{Attenuation of light: the Beer--Lambert law}
+\label{sec:beer_lambert}
+
+Consider a monochromatic beam of intensity $I$ travelling along $x$ through
+a uniform solution containing $n$ absorbing molecules per unit volume, each
+with absorption cross section $\sigma$ at the beam wavelength. In a thin
+slice of thickness $dx$, the molecules block a fraction $\sigma n\,dx$ of the
+beam, so
+\begin{equation}
+  \frac{dI}{dx} = -\sigma n\, I \equiv -\alpha\, I ,
+  \label{eq:dIdx}
+\end{equation}
+where $\alpha=\sigma n$ is the attenuation coefficient (in cm$^{-1}$).
+Integrating from the entrance face, where $I(0)=I_0$, gives
+\begin{equation}
+  I(x) = I_0\, e^{-\alpha x}
+  \label{eq:exp_decay}
+\end{equation}
+\cite{Swinehart1962,Mayerhofer2020}. The decay is exponential because every
+slice absorbs the same fraction of whatever light reaches it.
+
+In chemistry the law is usually written in base 10, with the molar
+concentration $c$ (mol\,L$^{-1}$) and the molar absorption coefficient
+$\varepsilon$ (L\,mol$^{-1}$\,cm$^{-1}$). For a path length $L$ the
+transmission $T$ and the absorbance $A$ are
+\begin{equation}
+  T = \frac{I}{I_0} = 10^{-\varepsilon c L}, \qquad
+  A = -\log_{10} T = \varepsilon c L .
+  \label{eq:beer_lambert}
+\end{equation}
+Comparing Eqs.~(\ref{eq:exp_decay}) and~(\ref{eq:beer_lambert}), the two
+descriptions are linked by
+\begin{equation}
+  \alpha = \ln(10)\,\varepsilon c, \qquad
+  \varepsilon = \frac{N_A\,\sigma}{1000\,\ln 10},
+  \label{eq:alpha_eps}
+\end{equation}
+with $N_A$ Avogadro's number, $\sigma$ in cm$^2$, and the factor 1000
+converting litres to cm$^3$. Equation~(\ref{eq:alpha_eps}) states the central
+prediction tested in this work: the attenuation coefficient is proportional
+to the dye concentration.
+
+Equation~(\ref{eq:beer_lambert}) holds only under certain assumptions
+\cite{Mayerhofer2020}. The light must be monochromatic, the molecules must
+absorb independently (no aggregation), the excitation must be weak enough
+that the ground state is not depleted, and absorption must be the only loss.
+Our excitation source is an LED with a spectral width of a few tens of
+nanometres around 455~nm, over which $\varepsilon(\lambda)$ varies. The
+measured quantity is then an average of $10^{-\varepsilon(\lambda)cL}$ over
+the LED spectrum, which is not a single exponential. It is well approximated
+by Eq.~(\ref{eq:beer_lambert}) with an effective $\varepsilon$ as long as the
+absorbance is small.
+
+\subsubsection{Direct transmission measurement}
+
+In the transmission measurement the cuvette is placed between the LED and the
+spectrometer, and the reference spectrum $I_{\mathrm{ref}}(\lambda)$ is taken
+with the LED alone. The measured transmission and absorbance are
+\begin{equation}
+  T_{\mathrm{meas}} =
+  \frac{\int_{\Delta\lambda} \left[I_s(\lambda)-I_d(\lambda)\right] d\lambda}
+       {\int_{\Delta\lambda} \left[I_{\mathrm{ref}}(\lambda)-I_d(\lambda)\right] d\lambda},
+  \qquad
+  A_{\mathrm{meas}} = \varepsilon c L + A_0 ,
+  \label{eq:A_meas}
+\end{equation}
+where $I_s$ is the spectrum through the sample, $I_d$ is the dark spectrum,
+and $\Delta\lambda$ is a band around the LED peak. Because the reference does
+not include the cuvette, $A_{\mathrm{meas}}$ also contains a
+concentration-independent term $A_0$ from reflection at the four air--glass
+and glass--liquid interfaces and from absorption by the glass and the solvent.
+At fixed $L$, Eq.~(\ref{eq:A_meas}) predicts that $A_{\mathrm{meas}}$ rises
+linearly with $c$, with slope $\varepsilon L$ and intercept $A_0$, and that
+$T_{\mathrm{meas}}$ falls exponentially with $c$.
+
+\subsection{Fluorescence intensity and concentration}
+\label{sec:fluor_conc}
+
+The fluorescence emitted from a small volume is proportional to the number of
+excitation photons absorbed there multiplied by $\Phi$~\cite{Lakowicz2006}.
+In our right-angle geometry the excitation beam enters the cuvette at $x=0$,
+and the spectrometer collects light only from a window $x_1<x<x_2$ in the
+middle of the cell. By Eq.~(\ref{eq:beer_lambert}), the fraction of the
+excitation absorbed inside this window is
+$10^{-\varepsilon_{\mathrm{ex}} c x_1}-10^{-\varepsilon_{\mathrm{ex}} c x_2}$,
+where $\varepsilon_{\mathrm{ex}}$ is the molar absorption coefficient at the
+excitation wavelength. On its way to the side wall the emitted light at
+wavelength $\lambda$ crosses a further distance $d$ of solution and is
+partly reabsorbed. The detected emission spectrum is then
+\begin{equation}
+  F(\lambda) = G\, \Phi\, I_0\, f(\lambda)
+  \left[10^{-\varepsilon_{\mathrm{ex}} c x_1}
+       -10^{-\varepsilon_{\mathrm{ex}} c x_2}\right]
+  10^{-\varepsilon(\lambda) c d},
+  \label{eq:F_lambda}
+\end{equation}
+where $f(\lambda)$ is the intrinsic emission spectrum normalized to unit
+area, $\varepsilon(\lambda)$ is the absorption coefficient at the emission
+wavelength, and $G$ is a constant collecting the collection solid angle and
+the detector response~\cite{Parker1960,Kubista1994}. We characterize each
+spectrum by its integrated signal
+\begin{equation}
+  S = \int_{\lambda_a}^{\lambda_b} F(\lambda)\, d\lambda ,
+  \label{eq:S_int}
+\end{equation}
+taken over the emission band $[\lambda_a,\lambda_b]$, and by the wavelength
+$\lambda_{\mathrm{max}}$ at which $F(\lambda)$ peaks.
+
+\paragraph{Dilute limit.}
+When $\varepsilon_{\mathrm{ex}} c x_2 \ll 1$ and
+$\varepsilon(\lambda) c d \ll 1$, both exponentials in Eq.~(\ref{eq:F_lambda})
+can be expanded to first order, giving
+\begin{equation}
+  S \simeq G\, \Phi\, I_0 \ln(10)\, \varepsilon_{\mathrm{ex}}\,
+  (x_2 - x_1)\, c .
+  \label{eq:S_linear}
+\end{equation}
+The integrated fluorescence is then proportional to concentration, and
+$F(\lambda)\propto f(\lambda)$ keeps the intrinsic shape. At equal
+concentration, the slope $dS/dc$ is larger for dyes that absorb more strongly
+at 455~nm (larger $\varepsilon_{\mathrm{ex}}$) and for dyes that emit more
+efficiently (larger $\Phi$).
+
+\paragraph{Higher concentrations: inner-filter effects and quenching.}
+Three effects break the linearity of Eq.~(\ref{eq:S_linear}).
+First, the primary inner-filter effect: the excitation is absorbed before it
+reaches the observed window, so the bracket in Eq.~(\ref{eq:F_lambda}) grows
+more slowly than $c$, reaches a maximum and then decreases as the
+fluorescence becomes confined to the entrance face~\cite{Parker1960,Kubista1994}.
+Second, the secondary inner-filter effect: the factor
+$10^{-\varepsilon(\lambda) c d}$ removes emitted light. Third, the quantum
+yield itself can drop at high concentration (concentration quenching), because
+dye molecules form weakly emitting dimers and excitation energy migrates from
+monomers to these dimers by resonance energy transfer~\cite{Forster1948,
+Penzkofer1987}. This makes $\Phi$ in Eq.~(\ref{eq:F_lambda}) a decreasing
+function of $c$.
+
+\paragraph{Concentration-dependent peak shift.}
+The absorption and emission spectra of a dye overlap on the short-wavelength
+side of the emission band~\cite{Sjoback1995,Kubin1982}. There
+$\varepsilon(\lambda)$ is large and the reabsorption factor in
+Eq.~(\ref{eq:F_lambda}) suppresses emission strongly, while longer
+wavelengths pass almost unaffected. As $c$ increases, the blue edge of the
+measured spectrum is eaten away and the apparent maximum
+$\lambda_{\mathrm{max}}$ moves to longer wavelength. This red shift is a
+property of the sample geometry and concentration, not of the molecule. It
+adds to the Stokes shift of Eq.~(\ref{eq:stokes}) and vanishes in the dilute
+limit.
+
+\subsection{Spatial decay of fluorescence along the beam}
+\label{sec:spatial}
+
+When the illuminated cuvette is photographed from the side, the camera
+records the fluorescence emitted at each position $x$ along the beam. The
+local emission per unit length is proportional to the local absorption rate,
+$\Phi\,\alpha\,I(x)$, and $I(x)$ decays as in Eq.~(\ref{eq:exp_decay}). For
+a uniform solution, a camera whose pixel values are proportional to light
+intensity, and a collection efficiency that does not change along $x$, the
+image brightness along the beam is
+\begin{equation}
+  I_{\mathrm{image}}(x) = C\, e^{-\alpha x} + B .
+  \label{eq:spatial}
+\end{equation}
+The amplitude $C \propto \Phi\,\alpha\,I_0$ contains the detection
+efficiency, and $B$ accounts for background light: scattered excitation,
+glow from the cuvette walls and the camera dark level. Light emitted at $x$
+crosses the same depth of solution towards the camera wherever it starts,
+so reabsorption on the way out reduces $C$ but does not change the
+exponent. According to Eq.~(\ref{eq:alpha_eps}), the fitted spatial
+attenuation coefficient should satisfy $\alpha = \ln(10)\,\varepsilon c$.
+This measurement is complementary to the transmission measurement. In the
+transmission measurement $L$ is fixed and $c$ is varied. Here $c$ is fixed
+within each image and the distance $x$ is varied. For the same dye and
+wavelength, the slope $d\alpha/dc$ should equal $\ln(10)$ times the slope
+$dA_{\mathrm{meas}}/dc$ divided by $L$.
+
+Phone cameras do not record intensity linearly. Pixel values are encoded
+with the standard sRGB transfer curve, which we invert before
+fitting. The inversion cannot undo image-dependent processing
+such as tone mapping, which is a known source of systematic error in this
+measurement.
+
+\subsection{Delayed emission: phosphorescence and afterglow}
+\label{sec:afterglow}
+
+Fluorescence decays within nanoseconds [Eq.~(\ref{eq:quantum_yield})], far
+faster than our spectrometer can resolve. Light that persists for seconds
+after the excitation is removed must therefore come from a long-lived
+reservoir of stored energy. In organic molecules this reservoir is the
+triplet state $T_1$, populated by intersystem crossing (Fig.~\ref{fig:jablonski}).
+The radiative transition $T_1\to S_0$ requires a change of electron spin and
+is therefore forbidden to first order, so its lifetime ranges from
+milliseconds to seconds. This slow emission is phosphorescence
+\cite{Turro2010}. Commercial glow-in-the-dark materials, such as the
+europium- and dysprosium-doped strontium aluminate added to luminous
+filaments, use a related mechanism. Charge carriers are captured by lattice
+defects (traps) during excitation and are slowly released by thermal energy;
+each released carrier recombines at an emitting ion
+\cite{Matsuzawa1996,VandenEeckhout2010}.
+
+If the stored excitations empty through a single first-order process with
+rate $1/\tau$, the number of excitations obeys $dN/dt = -N/\tau$, so
+$N(t)=N_0e^{-t/\tau}$. The emitted intensity is proportional to the decay
+rate, which gives
+\begin{equation}
+  I(t) = C\, e^{-t/\tau} + B ,
+  \label{eq:afterglow}
+\end{equation}
+where $t$ is the time since the excitation was removed, $\tau$ is the
+characteristic decay time, $C$ is the initial amplitude of the delayed
+emission, and $B$ is the background (detector dark signal and stray room
+light). Experimentally, $I(t)$ is the emission band integrated over each
+successive spectrum, as in Eq.~(\ref{eq:S_int}). Trap-mediated afterglow
+usually involves a distribution of trap depths. Its decay is then a sum of
+exponentials or a power law rather than a single exponential
+\cite{VandenEeckhout2010}. The $\tau$ obtained from Eq.~(\ref{eq:afterglow})
+should therefore be read as an effective time scale of the afterglow over
+the measured interval, not as the lifetime of one specific microscopic
+process.
